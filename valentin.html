@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Pour Nasro</title>
+
+<style>
+body{
+    margin:0;
+    background:black;
+    overflow:hidden;
+    font-family: 'Segoe UI', sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    color:white;
+    text-align:center;
+    transition:2s;
+}
+
+button{
+    padding:20px 50px;
+    font-size:20px;
+    border-radius:30px;
+    border:2px solid white;
+    background:transparent;
+    color:white;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+button:hover{
+    background:white;
+    color:black;
+}
+
+#content{
+    display:none;
+    max-width:700px;
+    animation: fadeIn 3s forwards;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+.fall{
+    position:absolute;
+    font-size:25px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall{
+    from{transform:translateY(-10vh);}
+    to{transform:translateY(110vh);}
+}
+
+.love{
+    font-size:90px;
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+    100%{transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<button id="startBtn" onclick="start()">Ce n’est pas la Saint-Valentin...</button>
+
+<div id="content">
+    <div class="love">❤️</div>
+    <h1>Nasro…</h1>
+    <p style="font-size:20px; line-height:1.6;">
+        Je sais que tu n’aimes pas la Saint-Valentin. <br><br>
+        Alors ceci n’est pas pour une date. <br>
+        Ce n’est pas pour une tradition. <br><br>
+        C’est juste parce que je t’aime. <br><br>
+        Même si on ne s’est pas vus… <br>
+        Même si la distance existe… <br><br>
+        Mon cœur choisit toujours le tien. <br><br>
+        Pas aujourd’hui seulement… <br>
+        Mais chaque jour.
+    </p>
+</div>
+
+<script>
+
+function start(){
+    document.getElementById("startBtn").style.display="none";
+    document.body.style.background="linear-gradient(135deg,#ff4e8b,#ff99cc)";
+    document.getElementById("content").style.display="block";
+
+    const symbols = ["🌹","🌸","❤️","💖","🌷"];
+
+    for(let i=0;i<60;i++){
+        let el=document.createElement("div");
+        el.classList.add("fall");
+        el.innerHTML=symbols[Math.floor(Math.random()*symbols.length)];
+        el.style.left=Math.random()*100+"vw";
+        el.style.animationDuration=(Math.random()*5+5)+"s";
+        el.style.fontSize=(Math.random()*25+20)+"px";
+        document.body.appendChild(el);
+    }
+}
+
+</script>
+
+</body>
+</html>
